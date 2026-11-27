@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You ❤️</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    h1 { color: #e63946; font-size: 1.7rem; margin-bottom: 10px; }
+    p { color: #444; font-size: 1.05rem; line-height: 1.5; margin-bottom: 25px; }
+    .buttons { display: flex; justify-content: center; gap: 15px; position: relative; min-height: 50px; }
+    button {
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #yesBtn { background: #e63946; color: white; box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4); }
+    #yesBtn:hover { transform: scale(1.08); }
+    #noBtn { background: #adb5bd; color: white; position: relative; }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1 id="title">Hey Beautiful ❤️</h1>
+    <p id="message">I made this little corner of the internet just for you. Quick question... are you free for a date with me soon? 🥰</p>
+    <div class="buttons" id="btnGroup">
+      <button id="yesBtn" onclick="celebrate()">Yes, 100%! 💖</button>
+      <button id="noBtn" onmouseover="dodge()" ontouchstart="dodge()">No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    function dodge() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${Math.max(20, x)}px`;
+      noBtn.style.top = `${Math.max(20, y)}px`;
+    }
+
+    function celebrate() {
+      document.getElementById("title").innerText = "Yaaay!! Best Answer Ever! 🎉❤️";
+      document.getElementById("message").innerText = "Screenshot this and send it to me right now so we can lock in the plan! 😘✨";
+      document.getElementById("btnGroup").style.display = "none";
+      setInterval(createHeart, 250);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = ["❤️", "💖", "💕", "✨"][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
